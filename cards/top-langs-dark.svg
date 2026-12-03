@@ -20,7 +20,7 @@
 </style>
 <rect class="card" x="0.5" y="0.5" width="539" height="319" rx="6" stroke-width="1"/>
 <text class="title fade" x="24" y="34">Most Used Languages</text>
-<text class="sub fade" x="24" y="54" style="animation-delay:.1s">ranked by projects, not bytes · 49 repos</text>
+<text class="sub fade" x="24" y="54" style="animation-delay:.1s">ranked by projects, not bytes · 50 repos</text>
 <g class="row" style="animation-delay:0.18s">
   <text class="name" x="24" y="87">Python</text>
   <rect class="track" x="136" y="78" width="260" height="8" rx="4.0"/>
@@ -40,10 +40,10 @@
 <g class="row" style="animation-delay:0.36s">
   <text class="name" x="24" y="147">Shell</text>
   <rect class="track" x="136" y="138" width="260" height="8" rx="4.0"/>
-  <rect x="136" y="138" width="81.2" height="8" rx="4.0" fill="#89e051">
-    <animate attributeName="width" from="0" to="81.2" begin="0.46s" dur="0.75s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/>
+  <rect x="136" y="138" width="89.4" height="8" rx="4.0" fill="#89e051">
+    <animate attributeName="width" from="0" to="89.4" begin="0.46s" dur="0.75s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/>
   </rect>
-  <text class="meta" x="516" y="147" text-anchor="end">10 repos</text>
+  <text class="meta" x="516" y="147" text-anchor="end">11 repos</text>
 </g>
 <g class="row" style="animation-delay:0.45s">
   <text class="name" x="24" y="177">JavaScript</text>
