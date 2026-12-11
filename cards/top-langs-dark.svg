@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="540" height="320" viewBox="0 0 540 320" role="img" aria-label="Most used languages, ranked by number of projects">
 <style>
-  svg { --bg:#0d1117; --edge:#30363d; --title:#e6edf3; --text:#c9d1d9; --dim:#8b949e; --track:#21262d; }
-  .card  { fill: var(--bg); stroke: var(--edge); }
-  .title { font: 600 17px "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif; fill: var(--title); }
-  .sub   { font: 400 11.5px "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif; fill: var(--dim); }
-  .name  { font: 500 13px "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif; fill: var(--text); }
-  .meta  { font: 400 12px "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif; fill: var(--dim); }
-  .track { fill: var(--track); }
+  .card  { fill: #0d1117; stroke: #30363d; }
+  .title { font: 600 17px "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif; fill: #e6edf3; }
+  .sub   { font: 400 11.5px "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif; fill: #8b949e; }
+  .name  { font: 500 13px "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif; fill: #c9d1d9; }
+  .meta  { font: 400 12px "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif; fill: #8b949e; }
+  .track { fill: #21262d; }
   /* No opacity:0 in the base rules, and animation-fill-mode: both rather
      than forwards. `both` still hides each row through its delay, but a
      renderer that ignores CSS animation falls back to the finished card
