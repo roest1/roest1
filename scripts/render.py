@@ -25,6 +25,7 @@ matches the page around it rather than the system.
 
 import json
 import os
+import re
 
 TOP_N = 8
 WIDTH = 540
@@ -71,9 +72,14 @@ CSS_BODY = """
 
 
 def css(theme):
-    """Custom properties for one theme, prepended to the shared rules."""
-    palette = " ".join(f"--{role}:{hex_};" for role, hex_ in THEMES[theme].items())
-    return f"\n  svg {{ {palette} }}{CSS_BODY}"
+    """The shared rules with one theme's colors written in as hex.
+
+    Not CSS custom properties: librsvg, which ImageMagick, GNOME and terminal
+    image previews use, ignores var() and fills with black, so the card drew
+    black text on a black box everywhere but a browser. Each file has one
+    locked palette anyway, so the indirection bought nothing."""
+    palette = THEMES[theme]
+    return re.sub(r"var\(--(\w+)\)", lambda m: palette[m.group(1)], CSS_BODY)
 
 
 def esc(text):
