@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Render data/languages.json into an animated SVG card.
 
-Bars animate with SMIL (<animate> on width) and rows fade in with CSS
-keyframes. Both survive GitHub's image proxy; JavaScript would not, so
-there is none here.
+Rows rise in and bars grow with CSS keyframes, which survive GitHub's image
+proxy; JavaScript would not, so there is none here. No SMIL (<animate>)
+either: Chrome starts its clock when the file loads but the CSS clock at first
+paint, so on a slow page the bars had finished before their rows appeared.
 
 Theme: two files, one per theme, each with a locked palette and no media
 query. The card used to be a single SVG that flipped under
@@ -37,6 +38,13 @@ BAR_H = 8
 COUNT_X = WIDTH - PAD  # right edge of the "N repos" column
 MIN_BAR = 6  # so a one-repo language is still visibly a bar
 
+# Seconds before the first row appears. GitHub's own scripts freeze the page for
+# up to about a second after the images load, while the animation clock keeps
+# running, so rows that start at once are skipped. This also lets the tagline
+# above (cards/tagline.svg, 1.06s) finish typing first. The title does not wait,
+# so the card is never an empty box.
+START = 1.1
+
 # Same six roles per theme, so the rules below never need to know which one
 # they got. Kept as data rather than two CSS blobs -- a palette tweak is then
 # a one-line edit that cannot leave the themes structurally out of sync.
@@ -62,10 +70,10 @@ CSS_BODY = """
      than forwards. `both` still hides each row through its delay, but a
      renderer that ignores CSS animation falls back to the finished card
      instead of a blank one. Same reasoning puts the final width on the bar
-     rects below, with SMIL animating up from zero. */
-  .fade  { animation: fade .5s ease-out both; }
+     rects below, with `grow` starting from zero. */
   .row   { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .bar   { animation: grow .75s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes grow { from { width: 0; } }
   @keyframes rise { from { opacity: 0; transform: translateY(7px); }
                     to   { opacity: 1; transform: translateY(0); } }
 """
@@ -104,8 +112,8 @@ def render(data, theme):
         f"<style>{css(theme)}</style>",
         f'<rect class="card" x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" '
         f'rx="6" stroke-width="1"/>',
-        f'<text class="title fade" x="{PAD}" y="34">Most Used Languages</text>',
-        f'<text class="sub fade" x="{PAD}" y="54" style="animation-delay:.1s">'
+        f'<text class="title" x="{PAD}" y="34">Most Used Languages</text>',
+        f'<text class="sub" x="{PAD}" y="54">'
         f"{esc(subtitle)}</text>",
     ]
 
@@ -113,7 +121,7 @@ def render(data, theme):
         cy = 83 + i * ROW_H
         bar_y = cy - BAR_H // 2 - 1
         width = max(MIN_BAR, BAR_W * lang["repos"] / top)
-        delay = 0.18 + i * 0.09
+        delay = START + i * 0.09
         plural = "repo" if lang["repos"] == 1 else "repos"
 
         out += [
@@ -121,12 +129,9 @@ def render(data, theme):
             f'  <text class="name" x="{PAD}" y="{cy + 4}">{esc(lang["name"])}</text>',
             f'  <rect class="track" x="{BAR_X}" y="{bar_y}" width="{BAR_W}" '
             f'height="{BAR_H}" rx="{BAR_H / 2}"/>',
-            f'  <rect x="{BAR_X}" y="{bar_y}" width="{width:.1f}" height="{BAR_H}" '
-            f'rx="{BAR_H / 2}" fill="{esc(lang["color"])}">',
-            f'    <animate attributeName="width" from="0" to="{width:.1f}" '
-            f'begin="{delay + 0.1:.2f}s" dur="0.75s" fill="freeze" '
-            f'calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/>',
-            "  </rect>",
+            f'  <rect class="bar" x="{BAR_X}" y="{bar_y}" width="{width:.1f}" '
+            f'height="{BAR_H}" rx="{BAR_H / 2}" fill="{esc(lang["color"])}" '
+            f'style="animation-delay:{delay + 0.1:.2f}s"/>',
             f'  <text class="meta" x="{COUNT_X}" y="{cy + 4}" text-anchor="end">'
             f'{lang["repos"]} {plural}</text>',
             "</g>",
