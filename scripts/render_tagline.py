@@ -7,7 +7,7 @@
 
 A copy of the hero line on rileyoest.com (Hero.astro and TextReveal.astro in
 roest1/portfolio): same font, tracking, colors, timing and caret. Run it by
-hand after changing TEXT; the daily workflow does not touch this file:
+hand after changing TEXT:
 
     uv run scripts/render_tagline.py
 
