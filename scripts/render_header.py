@@ -57,11 +57,11 @@ MARK_COLOR = "#ad56ff"  # --accent,      oklch(0.64 0.24 304)
 TEXT_COLOR = "#9e51e8"  # --accent-soft, oklch(0.60 0.22 304)
 
 # px
-HEIGHT = 210
+HEIGHT = 182
 LEFT = 60
-TEXT_BASELINE, TEXT_SIZE = 62, 14
-NAME_BASELINE, NAME_SIZE = 142, 72
-FADE_X, FADE_Y = 56, 44  # how far in from each edge the fade reaches
+TEXT_BASELINE, TEXT_SIZE = 48, 14
+NAME_BASELINE, NAME_SIZE = 128, 72
+FADE_X, FADE_Y = 56, 30  # how far in from each edge the fade reaches
 # On a phone, (max banner width, text scale, text left edge, FADE_X scale).
 NARROW = [(500, 0.68, 26, 0.45), (300, 0.58, 24, 0.4)]
 
